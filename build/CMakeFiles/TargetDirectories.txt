@@ -1,0 +1,9 @@
+C:/Users/vince/Downloads/dsemu_dbg2/build/CMakeFiles/dsemu_core.dir
+C:/Users/vince/Downloads/dsemu_dbg2/build/CMakeFiles/dsemu_tests.dir
+C:/Users/vince/Downloads/dsemu_dbg2/build/CMakeFiles/dsemu_gfxdemo.dir
+C:/Users/vince/Downloads/dsemu_dbg2/build/CMakeFiles/dsemu_gfx3ddemo.dir
+C:/Users/vince/Downloads/dsemu_dbg2/build/CMakeFiles/dsemu_headless.dir
+C:/Users/vince/Downloads/dsemu_dbg2/build/CMakeFiles/dsemu_win32.dir
+C:/Users/vince/Downloads/dsemu_dbg2/build/CMakeFiles/RUN_TESTS.dir
+C:/Users/vince/Downloads/dsemu_dbg2/build/CMakeFiles/ALL_BUILD.dir
+C:/Users/vince/Downloads/dsemu_dbg2/build/CMakeFiles/ZERO_CHECK.dir
