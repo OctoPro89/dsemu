@@ -33,7 +33,7 @@ report written when you press **F1** and automatically 8 and 30 seconds after st
 addresses it spends its time at (a stuck loop shows up as ~100% on a few addresses) with the code around them, the last 48
 hardware-register accesses, interrupt counts and timer state, display/3D/VRAM state, all warnings, and a short
 instruction-level trace of each CPU (with the memory it reads and writes) that shows exactly what a stuck loop is polling. Headless: `--diag`.
-Emulator needs to be compiled with "DSEMU_DIAG" defined in preprocessor.
+Emulator needs to be compiled with "DSEMU_DIAG=1" defined in preprocessor (NOTE: This should be used for debugging only, massive tank in performance).
 
 ## Status
 Not yet: sound capture units, keypad interrupt, Wi-Fi, firmware writes, GBA slot.
