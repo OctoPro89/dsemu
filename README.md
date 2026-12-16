@@ -1,8 +1,9 @@
-# dsemu — Nintendo DS emulator (C++ 17)
+# dsemu — Nintendo DS emulator (from scratch, C++ 17)
 
 ## Build
     cmake -B build && cmake --build build --config Release
     ctest --test-dir build -C Release        # runs dsemu_tests
+
 ## BIOS
 By default the emulator uses a built-in HLE BIOS so no real BIOS is needed. To use real dumps however, provide:
 - `--bios9 biosnds9.bin --bios7 biosnds7.bin` (Win32 and headless on the command line), or
@@ -17,8 +18,7 @@ GetCRC16, IsDebugger, BitUnPack, LZ77 (8/16-bit), RLE (8/16-bit). Unhandled ones
 
 ## Saves
 Win32 keeps `<rom name>.sav` next to the ROM: loaded at start, written (atomically) shortly after the game saves
-and on exit to prevent save loss. The chip type comes from, in order: the size of an existing .sav, a small built-in table (Pokemon gen 4/5
-= 512 KB Flash), then Nintendo-SDK version strings found in the ROM (FLASH_V/FLASH512_V/FLASH1M_V/FRAM_V/EEPROM_V).
+and on exit to prevent save loss. The chip type comes from, in order: the size of an existing .sav, a small built-in table (Pokemon gen 4/5 = 512 KB Flash), then Nintendo-SDK version strings found in the ROM (FLASH_V/FLASH512_V/FLASH1M_V/FRAM_V/EEPROM_V).
 EEPROM size cannot be told apart from strings, so a new EEPROM game defaults to 64 KB; override with
 `--savetype eeprom|flash|fram|none --savesize BYTES` (Win32 and headless). The title bar shows what was chosen.
 
@@ -36,16 +36,6 @@ instruction-level trace of each CPU (with the memory it reads and writes) that s
 Emulator needs to be compiled with "DSEMU_DIAG" defined in preprocessor.
 
 ## Status
-| Milestone | State |
-|-----------|-------|
-| M1 scaffold, ROM header, frontends                      | done |
-| M2 CPUs, memory map, direct boot                        | done |
-| M3 scheduler, IRQs, timers, DMA, IPC, cart, HLE BIOS   | done (178 checks, ASan/UBSan clean) |
-| M4 2D engines, VRAM banks, video output                 | done (text/affine/extended/bitmap BGs, sprites, windows, blending) |
-| M5 audio, touchscreen, RTC, firmware settings, saves   | done (458 checks, ASan/UBSan clean) |
-| M6 3D engine                                            | done (508 checks, ASan/UBSan clean) |
-| M7 polish: speed, accuracy, remaining gaps              | next |
-
 Not yet: sound capture units, keypad interrupt, Wi-Fi, firmware writes, GBA slot.
 
 3D engine: command FIFO (packed + direct registers + geometry-FIFO DMA), 4 matrix stacks, vertex transform, lighting
@@ -57,5 +47,4 @@ the VBlank after SWAP_BUFFERS (displayed from the next frame, as on hardware). F
 means output is close to, not bit-identical with, the hardware. Not implemented: shadow-polygon stencil, anti-aliasing,
 rear-plane bitmap mode, texture-coordinate transform modes 2-3.
 
-2D limitations so far: no main-memory display mode (capture source B from main memory is also missing), no 3D layer on BG0 (comes with M6),
-no OBJ mosaic, bitmap-OBJ alpha is treated as opaque.
+2D limitations so far: no main-memory display mode (capture source B from main memory is also missing), no 3D layer on BG0, no OBJ mosaic, bitmap-OBJ alpha is treated as opaque.
